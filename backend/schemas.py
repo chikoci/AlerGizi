@@ -28,6 +28,46 @@ class PemanisBuatanInfo(BaseModel):
     peringatan_wajib: Optional[str] = Field(default=None, description="Kalimat peringatan wajib BPOM jika menggunakan pemanis buatan")
 
 
+class ExecutionTraceStep(BaseModel):
+    step: int = Field(description="Nomor urut langkah eksekusi agen")
+    fase: str = Field(description="Tahapan siklus nalar-tindak (GUARDRAIL_INPUT, PERSEPSI_LLM, TOOL_CALL, RAG_RETRIEVAL, GUARDRAIL_OUTPUT)")
+    nalar: str = Field(description="Alasan atau keputusan agen pada langkah ini")
+    tool: Optional[str] = Field(default=None, description="Nama tool yang dipanggil jika ada")
+    status_tool: str = Field(default="OK", description="Status eksekusi: OK | RETRY | GAGAL | DIBLOKIR | BATAS_TERCAPAI")
+    ringkasan_hasil: str = Field(description="Ringkasan temuan atau keluaran pada langkah ini")
+    keputusan: str = Field(description="Keputusan lanjut atau berhenti (LANJUT | BERHENTI)")
+
+
+class GuardrailReport(BaseModel):
+    lapis_aktif: List[str] = Field(
+        default_factory=lambda: [
+            "Lapis 1: Filter Masukan & Anti-Injection",
+            "Lapis 2: Instruksi Sistem & Negative Constraints",
+            "Lapis 3: Kewenangan Tool Terbatas (Kode Python)",
+            "Lapis 4: Verifikasi Silang Keluaran & Anti-Override",
+            "Lapis 5: Persetujuan Manusia (Human-in-the-Loop)"
+        ],
+        description="Daftar lapisan guardrails yang aktif menjaga eksekusi"
+    )
+    diblokir: bool = Field(default=False, description="Apakah permintaan diblokir oleh guardrails")
+    alasan_blokir: Optional[str] = Field(default=None, description="Alasan penolakan jika diblokir guardrails")
+    intervensi_output: List[str] = Field(default_factory=list, description="Catatan intervensi Lapis 4 saat mengoreksi keluaran model")
+    memerlukan_hitl: bool = Field(default=False, description="Apakah kondisi mengharuskan konfirmasi sadar pengguna (HITL)")
+    alasan_hitl: Optional[str] = Field(default=None, description="Mengapa konfirmasi manusia diperlukan")
+    pesan_aksi_hitl: Optional[str] = Field(default=None, description="Penjelasan spesifik apa yang terjadi bila pengguna menyetujui aksi")
+
+
+class AgentExecutionMeta(BaseModel):
+    task_id: str = Field(default="", description="ID keadaan tugas tersimpan di luar percakapan")
+    mode_eksekusi: str = Field(default="hybrid_agentic", description="Pola orkestrasi: hybrid_agentic (workflow + cabang agentic)")
+    langkah_dijalankan: int = Field(default=0, description="Jumlah langkah yang benar-benar dijalankan")
+    batas_langkah_maks: int = Field(default=5, description="Batas keras jumlah langkah (max_steps)")
+    status_berhenti: str = Field(default="SELESAI", description="SELESAI | BATAS_LANGKAH_TERCAPAI | DIBLOKIR_GUARDRAIL | GAGAL_TOOL")
+    model_digunakan: str = Field(default="gemini-3.5-flash-lite", description="Model LLM yang mengeksekusi persepsi")
+    estimasi_token_total: int = Field(default=0, description="Perkiraan jumlah token masukan + keluaran")
+    trace: List[ExecutionTraceStep] = Field(default_factory=list, description="Jejak langkah eksekusi yang dapat diaudit")
+
+
 class ScanResponse(BaseModel):
     nama_produk: str = Field(description="Nama produk makanan atau estimasi kategori produk")
     status_keamanan_umum: str = Field(description="Status akhir: AMAN, PERINGATAN, BAHAYA, atau DITOLAK")
@@ -41,6 +81,8 @@ class ScanResponse(BaseModel):
         default="Sistem ini adalah asisten penilai label pangan awal, bukan pengganti diagnosis medis klinis atau jaminan ketiadaan reaksi anafilaksis berat.",
         description="Pernyataan batas tanggung jawab sistem"
     )
+    guardrail_report: GuardrailReport = Field(default_factory=GuardrailReport, description="Laporan status pengaman 5 lapis guardrails")
+    agent_meta: AgentExecutionMeta = Field(default_factory=AgentExecutionMeta, description="Metadata orkestrasi agentic, batas langkah, dan trace")
 
 
 class ScanTextRequest(BaseModel):
@@ -49,3 +91,4 @@ class ScanTextRequest(BaseModel):
     fokus_diabetes: bool = Field(default=False, description="Apakah pengguna sedang membatasi gula")
     fokus_hipertensi: bool = Field(default=False, description="Apakah pengguna sedang membatasi garam/natrium")
     fokus_lemak: bool = Field(default=False, description="Apakah pengguna sedang membatasi lemak/kolesterol")
+    batas_langkah_maks: int = Field(default=5, ge=1, le=20, description="Batas keras jumlah langkah agen")

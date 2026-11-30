@@ -7,6 +7,7 @@ Modul Tools Deterministik & RAG AlerGizi (3 Tools Wajib RPS Kode Peserta K=7)
 
 from typing import Dict, Any, Optional
 from rag_engine import cari_regulasi_bpom, rag_engine
+from guardrails import cek_kewenangan_ggl_angka, MAX_INPUT_CHARS
 
 # Batas konsumsi harian Kemenkes RI (Permenkes No. 30/2013)
 BATAS_HARIAN_GULA_GRAM = 50.0       # 50g
@@ -64,7 +65,11 @@ def hitung_persentase_ggl(
     natrium: Optional[float] = None, 
     lemak: Optional[float] = None
 ) -> Dict[str, Any]:
-    """Hitung rasio kandungan gizi per sajian terhadap batas harian Kemenkes"""
+    """Hitung rasio kandungan gizi per sajian terhadap batas harian Kemenkes (dengan Lapis 3 Guardrail)"""
+    diizinkan, alasan = cek_kewenangan_ggl_angka(gula, natrium, lemak)
+    if not diizinkan:
+        raise ValueError(alasan)
+
     hasil = {}
 
     if gula is not None and gula >= 0:
@@ -92,7 +97,9 @@ def hitung_persentase_ggl(
 
 
 def deteksi_pemanis_buatan(teks: str) -> Dict[str, Any]:
-    """Mendeteksi bahan pemanis buatan berdasarkan kamus BPOM"""
+    """Mendeteksi bahan pemanis buatan berdasarkan kamus BPOM (read-only dengan batas panjang Lapis 3)"""
+    if len(teks) > MAX_INPUT_CHARS:
+        raise ValueError(f"Akses ditolak Lapis 3: teks melebihi batas {MAX_INPUT_CHARS} karakter.")
     teks_lower = teks.lower()
     ditemukan = []
     for p in DAFTAR_PEMANIS_BUATAN:

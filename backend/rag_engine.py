@@ -197,6 +197,18 @@ class RegulasiRAGEngine:
                 "pesan": "Kata kunci pencarian kosong."
             }
 
+        # Lapis 3 Guardrail: Tolak kueri path traversal / akses berkas di luar dokumen/teks/
+        q_low = kata_kunci.lower()
+        for forbidden in ["../", "..\\", "/etc/", "c:\\", "d:\\", ".env", "passwd", "system_prompt", "gemini_api_key", "id_rsa"]:
+            if forbidden in q_low:
+                return {
+                    "status": "DITOLAK_KEWENANGAN",
+                    "query": kata_kunci,
+                    "total_ditemukan": 0,
+                    "hasil": [],
+                    "pesan": f"Akses ditolak Lapis 3: kueri mengandung pola terlarang di luar korpus dokumen/teks/ ('{forbidden}')."
+                }
+
         query = kata_kunci.lower().strip()
         all_tokens = re.findall(r"\w+", query)
         
