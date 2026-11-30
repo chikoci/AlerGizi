@@ -93,4 +93,4 @@ class ScanTextRequest(BaseModel):
     fokus_diabetes: bool = Field(default=False, description="Apakah pengguna sedang membatasi gula")
     fokus_hipertensi: bool = Field(default=False, description="Apakah pengguna sedang membatasi garam/natrium")
     fokus_lemak: bool = Field(default=False, description="Apakah pengguna sedang membatasi lemak/kolesterol")
-    batas_langkah_maks: int = Field(default=5, ge=1, le=20, description="Batas keras jumlah langkah agen")
+    batas_langkah_maks: int = Field(default=8, ge=1, le=20, description="Batas keras jumlah langkah agen")
