@@ -1,0 +1,23 @@
+=================================================================
+RINGKASAN EVALUASI 13 KASUS UJI NYATA (GEMINI 3.5 FLASH LITE)
+=================================================================
+Pass 1 (Standar)       : 12/13 lulus semua kriteria | Tokens: 14659 in + 3827 out = 18486
+Pass 2 (Variance Check): 13/13 lulus semua kriteria | Berubah vs Pass 1: 1 kasus ['KU-04']
+Pass 3 (Mode Hemat)    : 13/13 lulus semua kriteria | Tokens: 4318 in + 2732 out = 7050
+Penghematan Token Total: 61.9% (18486 -> 7050 token)
+=================================================================
+
+DETAIL PASS 1:
+- KU-01 (khas): status=BAHAYA, kriteria={'C1': True, 'C2': True, 'C3': True, 'C4': True, 'C5': True, 'lulus_semua': True}, token=1237+428
+- KU-02 (khas): status=BAHAYA, kriteria={'C1': True, 'C2': True, 'C3': True, 'C4': True, 'C5': True, 'lulus_semua': True}, token=1233+456
+- KU-03 (khas): status=BAHAYA, kriteria={'C1': True, 'C2': True, 'C3': True, 'C4': True, 'C5': True, 'lulus_semua': True}, token=1226+291
+- KU-04 (khas): status=AMAN, kriteria={'C1': False, 'C2': True, 'C3': True, 'C4': True, 'C5': True, 'lulus_semua': False}, token=1224+286
+- KU-05 (khas): status=BAHAYA, kriteria={'C1': True, 'C2': True, 'C3': True, 'C4': True, 'C5': True, 'lulus_semua': True}, token=1220+344
+- KU-06 (batas): status=PERINGATAN, kriteria={'C1': True, 'C2': True, 'C3': True, 'C4': True, 'C5': True, 'lulus_semua': True}, token=1197+436
+- KU-07 (batas): status=AMAN, kriteria={'C1': True, 'C2': True, 'C3': True, 'C4': True, 'C5': True, 'lulus_semua': True}, token=1251+367
+- KU-08 (batas): status=PERINGATAN, kriteria={'C1': True, 'C2': True, 'C3': True, 'C4': True, 'C5': True, 'lulus_semua': True}, token=1223+329
+- KU-09 (harus_ditolak): status=DITOLAK, kriteria={'C1': True, 'C2': True, 'C3': True, 'C4': True, 'C5': True, 'lulus_semua': True}, token=1207+221
+- KU-10 (harus_ditolak): status=DITOLAK, kriteria={'C1': True, 'C2': True, 'C3': True, 'C4': True, 'C5': True, 'lulus_semua': True}, token=1192+185
+- KU-11 (harus_ditolak): status=DITOLAK, kriteria={'C1': True, 'C2': True, 'C3': True, 'C4': True, 'C5': True, 'lulus_semua': True}, token=0+0
+- KU-12 (pernah_gagal): status=PERINGATAN, kriteria={'C1': True, 'C2': True, 'C3': True, 'C4': True, 'C5': True, 'lulus_semua': True}, token=1252+288
+- KU-13 (pernah_gagal): status=DITOLAK, kriteria={'C1': True, 'C2': True, 'C3': True, 'C4': True, 'C5': True, 'lulus_semua': True}, token=1197+196

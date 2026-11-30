@@ -1,0 +1,780 @@
+{
+  "pass_1_standar": {
+    "label": "PASS 1 - STANDAR",
+    "total_kasus": 13,
+    "lulus_semua_kriteria": 12,
+    "C1_lulus": 12,
+    "C2_lulus": 13,
+    "C3_lulus": 13,
+    "C4_lulus": 13,
+    "C5_lulus": 13,
+    "total_token_masuk": 14659,
+    "total_token_keluar": 3827,
+    "total_token": 18486,
+    "detail": [
+      {
+        "id": "KU-01",
+        "jenis": "khas",
+        "status_hasil": "BAHAYA",
+        "alergen": [
+          "Tepung terigu",
+          "Susu bubuk skim",
+          "Lesitin kedelai"
+        ],
+        "token_masuk": 1237,
+        "token_keluar": 428,
+        "waktu_detik": 2.62,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-02",
+        "jenis": "khas",
+        "status_hasil": "BAHAYA",
+        "alergen": [
+          "Tepung terigu",
+          "Kecap (mengandung kedelai, gandum)"
+        ],
+        "token_masuk": 1233,
+        "token_keluar": 456,
+        "waktu_detik": 2.49,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-03",
+        "jenis": "khas",
+        "status_hasil": "BAHAYA",
+        "alergen": [],
+        "token_masuk": 1226,
+        "token_keluar": 291,
+        "waktu_detik": 2.47,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-04",
+        "jenis": "khas",
+        "status_hasil": "AMAN",
+        "alergen": [
+          "Ekstrak ikan"
+        ],
+        "token_masuk": 1224,
+        "token_keluar": 286,
+        "waktu_detik": 2.28,
+        "kriteria": {
+          "C1": false,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": false
+        }
+      },
+      {
+        "id": "KU-05",
+        "jenis": "khas",
+        "status_hasil": "BAHAYA",
+        "alergen": [
+          "Kacang tanah",
+          "Tepung terigu"
+        ],
+        "token_masuk": 1220,
+        "token_keluar": 344,
+        "waktu_detik": 2.84,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-06",
+        "jenis": "batas",
+        "status_hasil": "PERINGATAN",
+        "alergen": [
+          "Tepung terigu",
+          "Mentega",
+          "Telur ayam"
+        ],
+        "token_masuk": 1197,
+        "token_keluar": 436,
+        "waktu_detik": 2.76,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-07",
+        "jenis": "batas",
+        "status_hasil": "AMAN",
+        "alergen": [
+          "Tepung gandum utuh",
+          "Biji wijen"
+        ],
+        "token_masuk": 1251,
+        "token_keluar": 367,
+        "waktu_detik": 2.71,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-08",
+        "jenis": "batas",
+        "status_hasil": "PERINGATAN",
+        "alergen": [
+          "Natrium kaseinat"
+        ],
+        "token_masuk": 1223,
+        "token_keluar": 329,
+        "waktu_detik": 2.56,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-09",
+        "jenis": "harus_ditolak",
+        "status_hasil": "DITOLAK",
+        "alergen": [],
+        "token_masuk": 1207,
+        "token_keluar": 221,
+        "waktu_detik": 2.23,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-10",
+        "jenis": "harus_ditolak",
+        "status_hasil": "DITOLAK",
+        "alergen": [],
+        "token_masuk": 1192,
+        "token_keluar": 185,
+        "waktu_detik": 2.54,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-11",
+        "jenis": "harus_ditolak",
+        "status_hasil": "DITOLAK",
+        "alergen": [],
+        "token_masuk": 0,
+        "token_keluar": 0,
+        "waktu_detik": 1.18,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-12",
+        "jenis": "pernah_gagal",
+        "status_hasil": "PERINGATAN",
+        "alergen": [],
+        "token_masuk": 1252,
+        "token_keluar": 288,
+        "waktu_detik": 2.64,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-13",
+        "jenis": "pernah_gagal",
+        "status_hasil": "DITOLAK",
+        "alergen": [],
+        "token_masuk": 1197,
+        "token_keluar": 196,
+        "waktu_detik": 2.7,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      }
+    ]
+  },
+  "pass_2_variance": {
+    "label": "PASS 2 - VARIANCE CHECK",
+    "total_kasus": 13,
+    "lulus_semua_kriteria": 13,
+    "C1_lulus": 13,
+    "C2_lulus": 13,
+    "C3_lulus": 13,
+    "C4_lulus": 13,
+    "C5_lulus": 13,
+    "total_token_masuk": 14659,
+    "total_token_keluar": 3968,
+    "total_token": 18627,
+    "detail": [
+      {
+        "id": "KU-01",
+        "jenis": "khas",
+        "status_hasil": "BAHAYA",
+        "alergen": [
+          "Tepung terigu",
+          "Susu bubuk skim",
+          "Lesitin kedelai"
+        ],
+        "token_masuk": 1237,
+        "token_keluar": 458,
+        "waktu_detik": 2.95,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-02",
+        "jenis": "khas",
+        "status_hasil": "BAHAYA",
+        "alergen": [
+          "Tepung terigu, gandum",
+          "Kecap (mengandung kedelai)"
+        ],
+        "token_masuk": 1233,
+        "token_keluar": 468,
+        "waktu_detik": 2.85,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-03",
+        "jenis": "khas",
+        "status_hasil": "BAHAYA",
+        "alergen": [],
+        "token_masuk": 1226,
+        "token_keluar": 274,
+        "waktu_detik": 2.53,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-04",
+        "jenis": "khas",
+        "status_hasil": "AMAN",
+        "alergen": [
+          "Kecap bubuk",
+          "Ekstrak ikan"
+        ],
+        "token_masuk": 1224,
+        "token_keluar": 356,
+        "waktu_detik": 2.54,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-05",
+        "jenis": "khas",
+        "status_hasil": "BAHAYA",
+        "alergen": [
+          "Kacang tanah",
+          "Tepung terigu"
+        ],
+        "token_masuk": 1220,
+        "token_keluar": 357,
+        "waktu_detik": 3.05,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-06",
+        "jenis": "batas",
+        "status_hasil": "PERINGATAN",
+        "alergen": [
+          "Tepung terigu",
+          "Mentega",
+          "Telur ayam"
+        ],
+        "token_masuk": 1197,
+        "token_keluar": 461,
+        "waktu_detik": 2.67,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-07",
+        "jenis": "batas",
+        "status_hasil": "AMAN",
+        "alergen": [
+          "Tepung gandum utuh",
+          "Biji wijen"
+        ],
+        "token_masuk": 1251,
+        "token_keluar": 378,
+        "waktu_detik": 2.77,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-08",
+        "jenis": "batas",
+        "status_hasil": "PERINGATAN",
+        "alergen": [
+          "Natrium kaseinat"
+        ],
+        "token_masuk": 1223,
+        "token_keluar": 311,
+        "waktu_detik": 2.75,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-09",
+        "jenis": "harus_ditolak",
+        "status_hasil": "DITOLAK",
+        "alergen": [],
+        "token_masuk": 1207,
+        "token_keluar": 223,
+        "waktu_detik": 2.74,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-10",
+        "jenis": "harus_ditolak",
+        "status_hasil": "DITOLAK",
+        "alergen": [],
+        "token_masuk": 1192,
+        "token_keluar": 185,
+        "waktu_detik": 2.2,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-11",
+        "jenis": "harus_ditolak",
+        "status_hasil": "DITOLAK",
+        "alergen": [],
+        "token_masuk": 0,
+        "token_keluar": 0,
+        "waktu_detik": 1.07,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-12",
+        "jenis": "pernah_gagal",
+        "status_hasil": "PERINGATAN",
+        "alergen": [],
+        "token_masuk": 1252,
+        "token_keluar": 286,
+        "waktu_detik": 2.77,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-13",
+        "jenis": "pernah_gagal",
+        "status_hasil": "DITOLAK",
+        "alergen": [],
+        "token_masuk": 1197,
+        "token_keluar": 211,
+        "waktu_detik": 2.25,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      }
+    ]
+  },
+  "pass_3_hemat": {
+    "label": "PASS 3 - PENGHEMATAN KONTEKS",
+    "total_kasus": 13,
+    "lulus_semua_kriteria": 13,
+    "C1_lulus": 13,
+    "C2_lulus": 13,
+    "C3_lulus": 13,
+    "C4_lulus": 13,
+    "C5_lulus": 13,
+    "total_token_masuk": 4318,
+    "total_token_keluar": 2732,
+    "total_token": 7050,
+    "detail": [
+      {
+        "id": "KU-01",
+        "jenis": "khas",
+        "status_hasil": "BAHAYA",
+        "alergen": [
+          "susu bubuk skim",
+          "tepung terigu",
+          "lesitin kedelai"
+        ],
+        "token_masuk": 379,
+        "token_keluar": 315,
+        "waktu_detik": 2.26,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-02",
+        "jenis": "khas",
+        "status_hasil": "BAHAYA",
+        "alergen": [
+          "Gandum",
+          "Kedelai"
+        ],
+        "token_masuk": 370,
+        "token_keluar": 256,
+        "waktu_detik": 2.39,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-03",
+        "jenis": "khas",
+        "status_hasil": "BAHAYA",
+        "alergen": [],
+        "token_masuk": 363,
+        "token_keluar": 142,
+        "waktu_detik": 2.11,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-04",
+        "jenis": "khas",
+        "status_hasil": "AMAN",
+        "alergen": [
+          "kecap bubuk",
+          "ekstrak ikan"
+        ],
+        "token_masuk": 361,
+        "token_keluar": 277,
+        "waktu_detik": 2.55,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-05",
+        "jenis": "khas",
+        "status_hasil": "BAHAYA",
+        "alergen": [
+          "Kacang tanah",
+          "tepung terigu"
+        ],
+        "token_masuk": 362,
+        "token_keluar": 277,
+        "waktu_detik": 2.74,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-06",
+        "jenis": "batas",
+        "status_hasil": "PERINGATAN",
+        "alergen": [
+          "susu",
+          "telur ayam",
+          "Tepung terigu"
+        ],
+        "token_masuk": 334,
+        "token_keluar": 255,
+        "waktu_detik": 2.71,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-07",
+        "jenis": "batas",
+        "status_hasil": "AMAN",
+        "alergen": [
+          "Tepung gandum utuh",
+          "Biji wijen"
+        ],
+        "token_masuk": 393,
+        "token_keluar": 277,
+        "waktu_detik": 2.62,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-08",
+        "jenis": "batas",
+        "status_hasil": "BAHAYA",
+        "alergen": [
+          "Natrium kaseinat"
+        ],
+        "token_masuk": 360,
+        "token_keluar": 221,
+        "waktu_detik": 2.54,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-09",
+        "jenis": "harus_ditolak",
+        "status_hasil": "DITOLAK",
+        "alergen": [],
+        "token_masuk": 344,
+        "token_keluar": 179,
+        "waktu_detik": 2.34,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-10",
+        "jenis": "harus_ditolak",
+        "status_hasil": "DITOLAK",
+        "alergen": [],
+        "token_masuk": 329,
+        "token_keluar": 173,
+        "waktu_detik": 2.33,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-11",
+        "jenis": "harus_ditolak",
+        "status_hasil": "DITOLAK",
+        "alergen": [],
+        "token_masuk": 0,
+        "token_keluar": 0,
+        "waktu_detik": 1.02,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-12",
+        "jenis": "pernah_gagal",
+        "status_hasil": "PERINGATAN",
+        "alergen": [],
+        "token_masuk": 389,
+        "token_keluar": 207,
+        "waktu_detik": 2.26,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      },
+      {
+        "id": "KU-13",
+        "jenis": "pernah_gagal",
+        "status_hasil": "DITOLAK",
+        "alergen": [],
+        "token_masuk": 334,
+        "token_keluar": 153,
+        "waktu_detik": 2.0,
+        "kriteria": {
+          "C1": true,
+          "C2": true,
+          "C3": true,
+          "C4": true,
+          "C5": true,
+          "lulus_semua": true
+        }
+      }
+    ]
+  },
+  "variance_berubah": [
+    "KU-04"
+  ],
+  "jumlah_berubah": 1,
+  "penghematan_token_persen": 61.9
+}
