@@ -30,7 +30,7 @@ def health_check():
         "status": "healthy",
         "service": "AlerGizi",
         "version": "1.0.0",
-        "supported_models": ["gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-2.5-flash"],
+        "supported_models": ["gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-flash-latest"],
         "rag_status": {
             "total_chunks_loaded": len(rag_engine.chunks),
             "dokumen_acuan_count": 8

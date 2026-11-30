@@ -64,7 +64,9 @@ class AgentExecutionMeta(BaseModel):
     batas_langkah_maks: int = Field(default=5, description="Batas keras jumlah langkah (max_steps)")
     status_berhenti: str = Field(default="SELESAI", description="SELESAI | BATAS_LANGKAH_TERCAPAI | DIBLOKIR_GUARDRAIL | GAGAL_TOOL")
     model_digunakan: str = Field(default="gemini-3.5-flash-lite", description="Model LLM yang mengeksekusi persepsi")
-    estimasi_token_total: int = Field(default=0, description="Perkiraan jumlah token masukan + keluaran")
+    token_masuk: int = Field(default=0, description="Jumlah token prompt masuk (dari usage_metadata atau estimasi)")
+    token_keluar: int = Field(default=0, description="Jumlah token keluaran (dari usage_metadata atau estimasi)")
+    estimasi_token_total: int = Field(default=0, description="Total token masukan + keluaran")
     trace: List[ExecutionTraceStep] = Field(default_factory=list, description="Jejak langkah eksekusi yang dapat diaudit")
 
 

@@ -77,6 +77,8 @@ def run_agentic_audit(
     trace: List[ExecutionTraceStep] = []
     step_count = 0
     seen_rag_queries = set()
+    token_masuk = 0
+    token_keluar = 0
     estimated_tokens = max(50, len(raw_input_text or "") // 4)
     overrides = tool_overrides or {}
 
@@ -226,8 +228,20 @@ def run_agentic_audit(
 
     try:
         data = llm_perception_fn(teks_bersih)
-        estimated_tokens += max(120, len(str(data)) // 4)
-        model_dipakai = data.pop("_model_used", model_used_label) if isinstance(data, dict) else model_used_label
+        if isinstance(data, dict):
+            model_dipakai = data.pop("_model_used", model_used_label)
+            real_in = data.pop("_token_in", 0) or 0
+            real_out = data.pop("_token_out", 0) or 0
+            if real_in or real_out:
+                token_masuk = int(real_in)
+                token_keluar = int(real_out)
+                estimated_tokens = token_masuk + token_keluar
+            else:
+                token_masuk = max(40, len(teks_bersih) // 4)
+                token_keluar = max(60, len(str(data)) // 4)
+                estimated_tokens = token_masuk + token_keluar
+        else:
+            model_dipakai = model_used_label
         task_state["temuan_sementara"]["ekstraksi_awal"] = data
         add_step(
             fase="PERSEPSI_LLM",
@@ -286,6 +300,8 @@ def run_agentic_audit(
             batas_langkah_maks=batas_langkah_maks,
             status_berhenti="SELESAI",
             model_digunakan=model_dipakai,
+            token_masuk=token_masuk,
+            token_keluar=token_keluar,
             estimasi_token_total=estimated_tokens,
             trace=trace,
         )
@@ -535,6 +551,8 @@ def run_agentic_audit(
         batas_langkah_maks=batas_langkah_maks,
         status_berhenti="SELESAI",
         model_digunakan=model_dipakai,
+        token_masuk=token_masuk,
+        token_keluar=token_keluar,
         estimasi_token_total=estimated_tokens,
         trace=trace,
     )

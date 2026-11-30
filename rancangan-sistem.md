@@ -84,7 +84,7 @@ Penghitungan persentase matematis gizi (gula, natrium, lemak) terhadap batas har
 ┌────────────────────────────────────────────────────────────────────────┐
 │                        BACKEND ENGINE (FASTAPI)                        │
 │                                                                        │
-│  1. PANGGILAN MODEL GATEWAY (Gemini 2.5 Flash / Flash Lite)            │
+│  1. PANGGILAN MODEL GATEWAY (Gemini 3.5 Flash Lite)                    │
 │     • Suhu Rendah (0.2) + Instruksi Sistem 6-Sumbu                     │
 │     • Strict JSON Schema Mode                                          │
 │     • Ekstraksi: Bahan Baku, Angka Nutrisi (g/mg), Pemanis Buatan      │
@@ -165,15 +165,15 @@ Peringatan alergen berkategori `BAHAYA` (reaksi anafilaksis fatal) secara etis m
 
 ## 6. Grounding (RAG) & Dokumen Rujukan
 
-### 6.1 Korpus Dokumen Rujukan Resmi (8 Dokumen Sah Indonesia)
+### 6.1 Korpus Dokumen Rujukan Resmi (8 Dokumen Sah Indonesia, K = 7)
 1. **Permenkes No. 30 Tahun 2013:** Pencantuman Informasi Kandungan GGL serta Pesan Kesehatan (24 hlm).
-2. **Peraturan BPOM No. 31 Tahun 2018:** Label Pangan Olahan — Pasal 41–44 tentang Alergen (72 hlm).
-3. **Peraturan BPOM No. 26 Tahun 2021:** Informasi Nilai Gizi pada Label Pangan Olahan (48 hlm).
-4. **Peraturan BPOM No. 11 Tahun 2019:** Bahan Tambahan Pangan Pemanis Buatan (58 hlm).
-5. **Permenkes No. 28 Tahun 2019:** Angka Kecukupan Gizi (AKG) Masyarakat Indonesia (34 hlm).
-6. **Pedoman Gizi Seimbang (PGS) Kemenkes RI 2014:** Anjuran Porsi Aman Konsumsi Sehat (96 hlm).
-7. **Pedoman Pelabelan Pangan Berisiko Alergi BPOM 2020:** Panduan Teknis Identifikasi Alergen (36 hlm).
-8. **Peraturan BPOM No. 1 Tahun 2022:** Pengawasan Klaim pada Label dan Iklan Pangan Olahan (64 hlm).
+2. **Permenkes No. 63 Tahun 2015:** Perubahan atas Permenkes No. 30 Tahun 2013 tentang Informasi GGL (8 hlm).
+3. **Peraturan BPOM No. 31 Tahun 2018:** Label Pangan Olahan — Pasal 41–44 tentang Alergen (72 hlm).
+4. **Peraturan BPOM No. 20 Tahun 2021:** Perubahan atas Peraturan BPOM No. 31 Tahun 2018 tentang Label Pangan (18 hlm).
+5. **Peraturan BPOM No. 26 Tahun 2021:** Informasi Nilai Gizi pada Label Pangan Olahan (48 hlm).
+6. **Peraturan BPOM No. 11 Tahun 2019:** Bahan Tambahan Pangan Pemanis (36 hlm).
+7. **Peraturan BPOM No. 16 Tahun 2020:** Pencantuman Informasi Nilai Gizi untuk Pangan Olahan Produksi UMKM (14 hlm).
+8. **Undang-Undang No. 18 Tahun 2012:** Tentang Pangan — Bab VIII Label dan Iklan Pangan, Pasal 97–103 (68 hlm).
 
 ### 6.2 Strategi Chunking Dokumen
 * **Aturan Pemotongan:** *Semantic section / pasal-based chunking* (memotong menurut batas Bab, Pasal, dan Ayat hukum).
@@ -215,7 +215,7 @@ Sistem sukses 100%:
 3. **Risiko Prompt Injection (Teks Label Berisi Perintah Merusak):**
    * *Mitigasi:* Pemisahan tegas antara blok instruksi sistem (*System Role*) dan blok teks masukan (*User Context*).
 
-### 8.2 Rencana Pengembangan Kumulatif (Blok C, D, E)
-* **Minggu 9 (Grounding RAG Penuh):** Mengintegrasikan korpus 8 dokumen hukum ke dalam vector database (ChromaDB / FAISS) dengan pencarian embedding berbasis pasal.
-* **Minggu 10–13 (Agentic Workflow & Guardrails):** Membangun alur multi-langkah otonom (Penyaringan Masukan $\rightarrow$ Audit Alergen $\rightarrow$ Evaluasi GGL $\rightarrow$ Rekomendasi Porsi) yang dilengkapi pagar pembatas (*Guardrails*) dan verifikasi manusia.
-* **Minggu 14–16 (Kematangan & Pertanggungjawaban UAS):** Menguji sistem pada 13+ produk pangan kemasan riil, mengukur evaluasi biaya token, menyusun laporan evaluasi resmi, dan audit etika profesi.
+### 8.2 Arsitektur Final Terimplementasi (Blok C, D, E)
+* **Minggu 9 (Grounding RAG Penuh):** Mengintegrasikan korpus 8 dokumen hukum resmi ([`dokumen/teks/`](dokumen/README.md)) ke dalam mesin RAG *in-memory* berbasis *pasal-based chunking* (36 chunks pasal lengkap dengan filter stopword institusional & penolakan `TIDAK_DITEMUKAN`).
+* **Minggu 10–13 (Orkestrasi *Hybrid Agentic* & Guardrails 5 Lapis):** Membangun `agent_orchestrator.py` dengan batas langkah keras (`max_steps=8`), penyimpanan *task state* terpisah, 3 tools wajib kode $K=7$, pengaman 5 lapis di `guardrails.py`, serta persetujuan *Human-in-the-Loop (HITL)* di UI Svelte.
+* **Minggu 14–16 (Kematangan & Pertanggungjawaban UAS):** Menguji sistem pada 13 produk/skenario uji (`set-uji/`), mengukur evaluasi biner & biaya token nyata (`laporan-evaluasi.md`), dan menyusun kajian risiko serta pernyataan etis (`kajian-risiko.md`).
