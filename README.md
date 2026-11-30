@@ -30,7 +30,7 @@ Aplikasi ini membaca foto langsung maupun teks komposisi (*ingredients*) kemasan
 | **2** | **Kendali (M4–M6)** | Pustaka instruksi berversi ([`v1.md`](instruksi/v1.md), [`v2.md`](instruksi/v2.md)), kontrak skema Pydantic, dan tools deterministik GGL | ✅ Selesai |
 | **3** | **Grounding (M7–M9)** | Korpus 8 regulasi resmi BPOM & Kemenkes RI ([`dokumen/`](dokumen/README.md)), perancangan chunking berbasis pasal, dan arsitektur sistem UTS | ✅ Selesai |
 | **4** | **Agentic (M10–M13)** | Orkestrasi *Hybrid Agentic* (`max_steps=8`), penyimpanan *task state* & *trace*, 3 tool berbatas kewenangan, guardrails 5 lapis, & HITL UI | ✅ Selesai |
-| **5** | **Kematangan (M14–M16)** | Evaluasi 13 kasus uji produk pangan minimarket riil, laporan evaluasi akurasi, kajian risiko etis, dan refleksi akhir | ⏳ Tahap Berikutnya (M14–M16) |
+| **5** | **Kematangan (M14–M16)** | Evaluasi 13 kasus uji produk pangan (`set-uji/`), laporan evaluasi kuantitatif (`laporan-evaluasi.md`), kajian risiko etis (`kajian-risiko.md`), catatan proses, & `refleksi.md` | ✅ Selesai |
 
 ---
 
@@ -63,13 +63,16 @@ Sesuai formula penurunan lingkup **Lampiran B RPS** ($5 + (K \bmod 4) = 5 + (7 \
 * ⚖️ **Analisis Workflow vs Agen (M10):** [`analisis-workflow-vs-agen.md`](analisis-workflow-vs-agen.md)
 * 🔎 **Rekaman Trace Eksekusi Agen (M11):** [`evaluasi/trace-agen.md`](evaluasi/trace-agen.md)
 * 🛡️ **Guardrails 5 Lapis & Uji Serangan (M13):** [`guardrails.md`](guardrails.md)
+* 🧪 **Set Uji 13 Kasus & Hasil Evaluasi (M14):** [`set-uji/README.md`](set-uji/README.md) · [`laporan-evaluasi.md`](laporan-evaluasi.md)
+* ⚠️ **Kajian Risiko & Pernyataan Etis (M15):** [`kajian-risiko.md`](kajian-risiko.md)
+* 📓 **Catatan Proses & Refleksi Akhir (M16):** [`catatan-proses/README.md`](catatan-proses/README.md) · [`refleksi.md`](refleksi.md)
 * 📸 **Bukti Pengujian Sistem (`bukti/`):** [`bukti/README.md`](bukti/README.md)
 
 ---
 
 ## Teknologi yang Digunakan
 
-* **AI Engine:** Google Gemini (Gemini 3.5 Flash Lite / Gemini 2.5 Flash) via Google GenAI SDK (Multimodal Vision & JSON Schema Mode)
+* **AI Engine:** Google Gemini (`gemini-3.5-flash-lite` dengan fallback `gemini-3.5-flash`) via Google GenAI SDK (Multimodal Vision & JSON Schema Mode)
 * **Backend:** Python 3.12, FastAPI, Pydantic v2, Uvicorn
 * **Frontend:** Svelte 5, Bun, Tailwind CSS v4, Lucide Icons
 * **Deployment Target:** Vercel (Frontend & Serverless Functions)
