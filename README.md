@@ -29,8 +29,8 @@ Aplikasi ini membaca foto langsung maupun teks komposisi (*ingredients*) kemasan
 | **1** | **Fondasi (M1–M3)** | Pemahaman token, estimasi biaya pemanggilan, dan gateway Gemini API via Google GenAI SDK | ✅ Selesai |
 | **2** | **Kendali (M4–M6)** | Pustaka instruksi berversi ([`v1.md`](instruksi/v1.md), [`v2.md`](instruksi/v2.md)), kontrak skema Pydantic, dan tools deterministik GGL | ✅ Selesai |
 | **3** | **Grounding (M7–M9)** | Korpus 8 regulasi resmi BPOM & Kemenkes RI ([`dokumen/`](dokumen/README.md)), perancangan chunking berbasis pasal, dan arsitektur sistem UTS | ✅ Selesai |
-| **4** | **Agentic (M10–M13)** | Integrasi 3 tool deterministik (GGL, Pemanis, RAG Regulasi), penanganan kegagalan, dan orkestrasi langkah majemuk | ⏳ Sedang Berjalan (M11–M12) |
-| **5** | **Kematangan (M14–M16)** | Evaluasi 13 kasus uji produk pangan minimarket riil, laporan evaluasi akurasi, dan mitigasi risiko etika | ⏳ Tahap Berikutnya (M14) |
+| **4** | **Agentic (M10–M13)** | Orkestrasi *Hybrid Agentic* (`max_steps=8`), penyimpanan *task state* & *trace*, 3 tool berbatas kewenangan, guardrails 5 lapis, & HITL UI | ✅ Selesai |
+| **5** | **Kematangan (M14–M16)** | Evaluasi 13 kasus uji produk pangan minimarket riil, laporan evaluasi akurasi, kajian risiko etis, dan refleksi akhir | ⏳ Tahap Berikutnya (M14–M16) |
 
 ---
 
@@ -60,6 +60,10 @@ Sesuai formula penurunan lingkup **Lampiran B RPS** ($5 + (K \bmod 4) = 5 + (7 \
 * 📐 **Dokumen Perancangan Arsitektur Sistem (UTS):** [`rancangan-sistem.md`](rancangan-sistem.md)
 * 📝 **Pustaka Instruksi Sistem Berversi:** [`instruksi/v1.md`](instruksi/v1.md) · [`instruksi/v2.md`](instruksi/v2.md) · [`instruksi/CATATAN.md`](instruksi/CATATAN.md)
 * 📚 **Korpus Dokumen Rujukan & Chunking RAG:** [`dokumen/README.md`](dokumen/README.md)
+* ⚖️ **Analisis Workflow vs Agen (M10):** [`analisis-workflow-vs-agen.md`](analisis-workflow-vs-agen.md)
+* 🔎 **Rekaman Trace Eksekusi Agen (M11):** [`evaluasi/trace-agen.md`](evaluasi/trace-agen.md)
+* 🛡️ **Guardrails 5 Lapis & Uji Serangan (M13):** [`guardrails.md`](guardrails.md)
+* 📸 **Bukti Pengujian Sistem (`bukti/`):** [`bukti/README.md`](bukti/README.md)
 
 ---
 
