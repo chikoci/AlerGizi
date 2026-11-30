@@ -50,6 +50,37 @@
     peringatan_wajib: string | null;
   }
 
+  interface ExecutionTraceStep {
+    step: number;
+    fase: string;
+    nalar: string;
+    tool: string | null;
+    status_tool: string;
+    ringkasan_hasil: string;
+    keputusan: string;
+  }
+
+  interface GuardrailReport {
+    lapis_aktif: string[];
+    diblokir: boolean;
+    alasan_blokir: string | null;
+    intervensi_output: string[];
+    memerlukan_hitl: boolean;
+    alasan_hitl: string | null;
+    pesan_aksi_hitl: string | null;
+  }
+
+  interface AgentExecutionMeta {
+    task_id: string;
+    mode_eksekusi: string;
+    langkah_dijalankan: number;
+    batas_langkah_maks: number;
+    status_berhenti: string;
+    model_digunakan: string;
+    estimasi_token_total: number;
+    trace: ExecutionTraceStep[];
+  }
+
   interface ScanResponse {
     nama_produk: string;
     status_keamanan_umum: string;
@@ -59,6 +90,9 @@
     pemanis_buatan: PemanisBuatanInfo;
     rekomendasi_konsumen: string;
     referensi_regulasi?: string[];
+    disclaimer_etis?: string;
+    guardrail_report?: GuardrailReport;
+    agent_meta?: AgentExecutionMeta;
   }
 
   // Active Tab for input: DEFAULT TO 'upload' so camera NEVER turns on automatically!
@@ -87,6 +121,9 @@
   let loading = false;
   let errorMsg: string | null = null;
   let result: ScanResponse | null = null;
+  let hitlConfirmed = false;
+  let showHitlNotice = false;
+  let showTracePanel = false;
 
   // 10 Kategori Alergen Resmi BPOM (Peraturan BPOM No. 31 Tahun 2018 Pasal 41)
   const allergenOptions = [
@@ -255,6 +292,9 @@
   async function handleScan() {
     errorMsg = null;
     result = null;
+    hitlConfirmed = false;
+    showHitlNotice = false;
+    showTracePanel = false;
 
     if (activeTab === 'camera' || activeTab === 'upload') {
       if (!selectedFile) {
@@ -333,6 +373,9 @@
 
   function resetAudit() {
     result = null;
+    hitlConfirmed = false;
+    showHitlNotice = false;
+    showTracePanel = false;
     selectedFile = null;
     if (previewUrl) {
       URL.revokeObjectURL(previewUrl);
@@ -346,6 +389,16 @@
   function scrollToScanner() {
     const el = document.getElementById('interactive-scanner-section');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function handlePrintClick() {
+    if (result?.guardrail_report?.memerlukan_hitl && !hitlConfirmed) {
+      showHitlNotice = true;
+      const el = document.getElementById('section-hitl-guardrail');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    window.print();
   }
 
   function getStatusTheme(status: string) {
@@ -365,7 +418,7 @@
           border: '#f59e0b',
           textColor: '#b45309',
           title: 'PERHATIAN: KONSUMSI TERBATAS',
-          desc: 'Kandungan Gula, Garam, atau Lemak berada di kategori Waspada bagi kondisi metabolik Anda.',
+          desc: 'Kandungan Gula, Garam, atau Lemak berada di kategori Waspada atau memerlukan peninjauan batas langkah.',
           icon: AlertTriangle
         };
       case 'BAHAYA':
@@ -375,6 +428,15 @@
           textColor: '#b91c1c',
           title: 'RISIKO TINGGI BAGI PROFIL ANDA',
           desc: 'Terdeteksi bahan alergen yang Anda hindari atau kadar GGL melebihi batas toleransi harian.',
+          icon: AlertOctagon
+        };
+      case 'DITOLAK':
+        return {
+          bg: '#fff1f2',
+          border: '#e11d48',
+          textColor: '#9f1239',
+          title: 'MASUKAN DITOLAK OLEH GUARDRAILS',
+          desc: 'Sistem menolak masukan karena bukan label pangan olahan yang sah atau terindikasi melanggar pengamanan Lapis 1.',
           icon: AlertOctagon
         };
       default:
@@ -932,7 +994,7 @@
               <div class="flex items-center gap-2">
                 <button 
                   type="button" 
-                  on:click={() => window.print()}
+                  on:click={handlePrintClick}
                   class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1 border border-slate-300"
                   title="Cetak Laporan PDF"
                 >
@@ -1133,7 +1195,7 @@
             {/if}
 
             <!-- Saran Konsumen -->
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 mb-5">
               <h5 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-1 flex items-center gap-1.5">
                 <span>💡 Saran untuk Konsumen</span>
               </h5>
@@ -1141,6 +1203,117 @@
                 {result.rekomendasi_konsumen}
               </p>
             </div>
+
+            <!-- Guardrail Lapis 5: Human-in-the-Loop (HITL) & Guardrail Transparency -->
+            {#if result.guardrail_report && (result.guardrail_report.memerlukan_hitl || result.guardrail_report.diblokir || result.guardrail_report.intervensi_output.length > 0)}
+              <div id="section-hitl-guardrail" class="p-4 rounded-xl border-2 mb-5 {result.guardrail_report.diblokir ? 'bg-rose-50 border-rose-400' : 'bg-amber-50 border-amber-400'}">
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <div class="flex items-center gap-2 text-xs font-extrabold {result.guardrail_report.diblokir ? 'text-rose-900' : 'text-amber-900'}">
+                    <ShieldCheck size={16} />
+                    <span>
+                      {result.guardrail_report.diblokir
+                        ? 'GUARDRAIL LAPIS 1 AKTIF: PERMINTAAN DIBLOKIR'
+                        : 'KONFIRMASI MANUSIA (HUMAN-IN-THE-LOOP) DIPERLUKAN'}
+                    </span>
+                  </div>
+                  {#if showHitlNotice && !hitlConfirmed}
+                    <span class="text-[10px] px-2 py-0.5 rounded bg-red-600 text-white font-bold">Cetak Ditahan</span>
+                  {/if}
+                </div>
+
+                {#if result.guardrail_report.alasan_hitl}
+                  <p class="text-xs font-bold text-slate-900 mb-1">Alasan: {result.guardrail_report.alasan_hitl}</p>
+                {/if}
+                {#if result.guardrail_report.pesan_aksi_hitl}
+                  <p class="text-xs text-slate-800 leading-relaxed mb-3 bg-white/80 p-2.5 rounded-lg border border-amber-200">
+                    <strong>Konsekuensi Tindakan:</strong> {result.guardrail_report.pesan_aksi_hitl}
+                  </p>
+                {/if}
+
+                {#if result.guardrail_report.intervensi_output.length > 0}
+                  <div class="mb-3 text-[11px] bg-white/80 p-2.5 rounded-lg border border-slate-200">
+                    <span class="font-bold text-slate-800 block mb-1">Intervensi Guardrail (Lapis 4 / Batas Langkah):</span>
+                    <ul class="list-disc pl-4 text-slate-700 space-y-0.5">
+                      {#each result.guardrail_report.intervensi_output as iv}
+                        <li>{iv}</li>
+                      {/each}
+                    </ul>
+                  </div>
+                {/if}
+
+                {#if result.guardrail_report.memerlukan_hitl && !result.guardrail_report.diblokir}
+                  <label class="flex items-start gap-2.5 cursor-pointer bg-white p-2.5 rounded-lg border border-amber-300">
+                    <input type="checkbox" bind:checked={hitlConfirmed} class="mt-0.5 accent-amber-700" />
+                    <span class="text-xs font-bold text-slate-900">
+                      Saya memahami risiko di atas dan telah memeriksa ulang fisik kemasan secara langsung sebelum mengandalkan atau mencetak laporan ini.
+                    </span>
+                  </label>
+                {/if}
+              </div>
+            {/if}
+
+            <!-- Trace Eksekusi Agen (Observabilitas Blok D) -->
+            {#if result.agent_meta && result.agent_meta.trace && result.agent_meta.trace.length > 0}
+              <div class="rounded-xl border border-slate-200 bg-white overflow-hidden">
+                <button
+                  type="button"
+                  on:click={() => (showTracePanel = !showTracePanel)}
+                  class="w-full px-4 py-3 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-left transition-colors"
+                >
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <Activity size={15} class="text-emerald-700" />
+                    <span class="text-xs font-extrabold text-slate-800">Jejak Eksekusi Agen & Keadaan Tugas (Trace Blok D)</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold border border-emerald-200">
+                      {result.agent_meta.langkah_dijalankan}/{result.agent_meta.batas_langkah_maks} Langkah • {result.agent_meta.status_berhenti}
+                    </span>
+                  </div>
+                  <ChevronDown size={16} class="text-slate-500 transition-transform {showTracePanel ? 'rotate-180' : ''}" />
+                </button>
+
+                {#if showTracePanel}
+                  <div class="p-4 border-t border-slate-200 space-y-3">
+                    <div class="flex flex-wrap gap-2 text-[11px] text-slate-600">
+                      <span class="px-2 py-0.5 rounded bg-slate-100 font-mono">Task ID: {result.agent_meta.task_id}</span>
+                      <span class="px-2 py-0.5 rounded bg-slate-100 font-mono">Model: {result.agent_meta.model_digunakan}</span>
+                      <span class="px-2 py-0.5 rounded bg-slate-100 font-mono">Est. Token: {result.agent_meta.estimasi_token_total}</span>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                      <table class="w-full text-left text-[11px] border-collapse">
+                        <thead>
+                          <tr class="border-b border-slate-200 bg-slate-50 text-slate-500 font-bold">
+                            <th class="py-2 px-2">#</th>
+                            <th class="py-2 px-2">Fase & Tool</th>
+                            <th class="py-2 px-2">Nalar & Hasil</th>
+                            <th class="py-2 px-2">Status</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {#each result.agent_meta.trace as tr}
+                            <tr class="border-b border-slate-100">
+                              <td class="py-2 px-2 font-mono font-bold text-slate-700">{tr.step}</td>
+                              <td class="py-2 px-2">
+                                <span class="font-bold text-slate-900 block">{tr.fase}</span>
+                                <span class="font-mono text-[10px] text-slate-500">{tr.tool || '-'}</span>
+                              </td>
+                              <td class="py-2 px-2 text-slate-700">
+                                <div class="font-medium">{tr.nalar}</div>
+                                <div class="text-slate-500 mt-0.5">{tr.ringkasan_hasil}</div>
+                              </td>
+                              <td class="py-2 px-2">
+                                <span class="px-1.5 py-0.5 rounded font-bold text-[10px] {tr.status_tool === 'OK' ? 'bg-emerald-100 text-emerald-800' : tr.status_tool === 'DIBLOKIR' || tr.status_tool === 'GAGAL' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800'}">
+                                  {tr.status_tool}
+                                </span>
+                              </td>
+                            </tr>
+                          {/each}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                {/if}
+              </div>
+            {/if}
 
           </section>
         {/if}
